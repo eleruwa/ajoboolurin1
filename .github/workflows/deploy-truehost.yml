@@ -1,0 +1,42 @@
+name: Deploy Palace Portal to TrueHost cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-eleruwa-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Sync Files to TrueHost public_html
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout eleruwa/ajoboolurin1
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Deploy via FTPS to TrueHost cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./
+          server-dir: /public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            .well-known/**
+            cgi-bin/**
+            error_log
+            README.md

@@ -1,33 +1,19 @@
-# The Eleruwa of Eruwaland — Official Royal Portal
+# Palace of the Eleruwa of Eruwaland (`www.eleruwa.com.ng`)
 
-A Next.js App Router foundation for the official digital platform of the Royal Palace of the Eleruwa of Eruwaland.
+Official digital portal for **His Royal Majesty, Oba Samuel Adebayo Adegbola (Ajobo Olurin I)**, the Eleruwa of Eruwaland, and the Eleruwa-in-Council, Ibarapa East Local Government Area, Oyo State, Nigeria.
 
-## Project status
-This Phase 1 foundation is on the rebuild/phase-1-foundation branch. The original static HTML website remains preserved on main and in the Phase 1 backup branch.
-
-## Technology
-- Next.js App Router
-- React and TypeScript
-- Tailwind CSS
-- Static generation for editorial sections
-- Vercel-compatible configuration
-
-## Local development
-1. Install Node.js LTS and npm.
-2. Run npm install.
-3. Run npm run dev.
-4. Open http://localhost:3000.
-
-Run npm run build before proposing a production deployment.
-
-## Content integrity
-Do not publish unverified historical, biographical, lineage, title, date, contact or location claims. Existing source-page content must be reviewed with the Palace before migration.
-
-## Images and permissions
-Use Palace-owned or Palace-authorized media. Existing externally hosted images require rights and permission review before reuse.
-
-## Environment variables
-Copy .env.example to .env.local when a Palace-approved integration is introduced. Never commit secrets.
-
-## Deployment
-Use a Vercel preview for testing only after deployment settings are reviewed. Production remains on the approved production branch. Do not change production branch or domain settings without Palace authorization.
+## Repository Structure
+- `index.html` — Official Royal Home Portal
+- `about-the-oba.html` — Royal Biography & Stewardship Pillars of HRM Oba Samuel Adebayo Adegbola
+- `eruwa-history.html` — Origins, Hill Fortresses & Cultural Heritage of Eruwa
+- `palace-council.html` — Eleruwa-in-Council, Kingmakers (Afobaje), Baales & Protocol
+- `community.html` — Quarters, Education, Agro-Economy & Global Diaspora Network
+- `news-events.html` — Royal Proclamations, Dispatches & Annual Festival Calendar
+- `contact.html` — Palace Secretariat Directory & Royal Audience Request Form
+- `send-audience.php` — Server-side PHP handler with `AFIN-YYYY-XXXXX` registry tracking
+- `assets/css/style.css` — Royal Imperial Navy (`#0B1B3D`) & Burnished Gold (`#C5A059`) stylesheet
+- `assets/js/main.js` — Navigation toggle, sticky header, and AJAX form submission handler
+- `assets/svg/eleruwa-crest.svg` — Official vector crest of Afin Eleruwa
+- `assets/images/` — Place `oba-samuel-adegbola-portrait.jpg` here
+- `.htaccess` — HTTPS enforcement, caching, GZIP & security headers for TrueHost cPanel
+- `.github/workflows/deploy-truehost.yml` — Automated FTPS deployment to TrueHost `public_html`
