@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=UTF-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -15,12 +17,36 @@ if (!empty($_POST['website_url'] ?? '')) {
     exit;
 }
 
-$fullName     = trim(strip_tags($_POST['fullName'] ?? ''));
-$email        = trim(filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL));
-$phone        = trim(strip_tags($_POST['phone'] ?? ''));
-$inquiryType  = trim(strip_tags($_POST['inquiryType'] ?? ''));
-$organization = trim(strip_tags($_POST['organization'] ?? 'Not Specified'));
-$message      = trim(strip_tags($_POST['message'] ?? ''));
+$fullName     = trim(strip_tags((string) ($_POST['fullName'] ?? '')));
+$email        = trim((string) filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL));
+$phone        = trim(strip_tags((string) ($_POST['phone'] ?? '')));
+$inquiryType  = trim(strip_tags((string) ($_POST['inquiryType'] ?? '')));
+$organization = trim(strip_tags((string) ($_POST['organization'] ?? 'Not Specified')));
+$message      = trim(strip_tags((string) ($_POST['message'] ?? '')));
+
+$fullName = preg_replace('/[\r\n\0]/', ' ', $fullName) ?? '';
+$phone = preg_replace('/[\r\n\0]/', ' ', $phone) ?? '';
+$organization = preg_replace('/[\r\n\0]/', ' ', $organization) ?? '';
+$inquiryType = preg_replace('/[\r\n\0]/', ' ', $inquiryType) ?? '';
+
+$lengths = [
+    'name' => strlen($fullName),
+    'email' => strlen($email),
+    'phone' => strlen($phone),
+    'inquiry' => strlen($inquiryType),
+    'organization' => strlen($organization),
+    'message' => strlen($message),
+];
+
+if ($lengths['name'] > 120 || $lengths['email'] > 254 || $lengths['phone'] > 40 ||
+    $lengths['organization'] > 160 || $lengths['message'] > 3000 || $lengths['inquiry'] > 100) {
+    http_response_code(422);
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'One or more fields exceed the permitted length.'
+    ]);
+    exit;
+}
 
 if ($fullName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '' || $inquiryType === '' || $message === '') {
     http_response_code(422);

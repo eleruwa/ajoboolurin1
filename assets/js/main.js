@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Provide a local favicon for browsers that request /favicon.ico automatically.
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/svg+xml';
+    favicon.href = 'assets/svg/eleruwa-crest.svg';
+    document.head.appendChild(favicon);
+  }
+
+  // Keyboard accessibility: expose a skip link and a stable main landmark.
+  const main = document.querySelector('main');
+  if (main) {
+    main.id = main.id || 'main-content';
+    const skipLink = document.createElement('a');
+    skipLink.className = 'skip-link';
+    skipLink.href = '#main-content';
+    skipLink.textContent = 'Skip to main content';
+    document.body.prepend(skipLink);
+  }
+
   // 1. Dynamic Footer Year
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
@@ -13,6 +33,35 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = siteNav.classList.toggle('open');
       navToggle.classList.toggle('active', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.classList.toggle('nav-open', isOpen);
+    });
+
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a') && siteNav.classList.contains('open')) {
+        siteNav.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+        siteNav.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+        navToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && siteNav.classList.contains('open')) {
+        siteNav.classList.remove('open');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+      }
     });
   }
 

@@ -6,9 +6,6 @@
   <title>Palace Secretariat &amp; Royal Audience | www.eleruwa.com.ng</title>
   <meta name="description" content="Official contact portal for the Palace Secretariat and Directorate of Media & Public Communications, Palace of the Eleruwa of Eruwaland." />
   <link rel="canonical" href="https://www.eleruwa.com.ng/contact.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -100,17 +97,17 @@
 
             <div class="form-group" style="margin-bottom: 1rem;">
               <label for="fullName" style="display:block; font-weight:600; margin-bottom:0.35rem;">Full Name &amp; Title *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="e.g., Chief / Dr. / Mr. / Mrs. Adewale Ogunleye" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
+              <input type="text" id="fullName" name="fullName" maxlength="120" placeholder="e.g., Chief / Dr. / Mr. / Mrs. Adewale Ogunleye" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem;">
               <label for="email" style="display:block; font-weight:600; margin-bottom:0.35rem;">Email Address *</label>
-              <input type="email" id="email" name="email" placeholder="name@example.com" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
+              <input type="email" id="email" name="email" maxlength="254" placeholder="name@example.com" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem;">
               <label for="phone" style="display:block; font-weight:600; margin-bottom:0.35rem;">Telephone / WhatsApp *</label>
-              <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
+              <input type="tel" id="phone" name="phone" maxlength="40" placeholder="+234 800 000 0000" required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem;">
@@ -128,12 +125,12 @@
 
             <div class="form-group" style="margin-bottom: 1rem;">
               <label for="organization" style="display:block; font-weight:600; margin-bottom:0.35rem;">Compound, Quarter, or Organization (Optional)</label>
-              <input type="text" id="organization" name="organization" placeholder="e.g., Eruwa Progressive Union (Lagos Branch)" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
+              <input type="text" id="organization" name="organization" maxlength="160" placeholder="e.g., Eruwa Progressive Union (Lagos Branch)" style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;" />
             </div>
 
             <div class="form-group" style="margin-bottom: 1.25rem;">
               <label for="message" style="display:block; font-weight:600; margin-bottom:0.35rem;">Message / Summary of Request *</label>
-              <textarea id="message" name="message" rows="5" placeholder="Please provide clear details, preferred dates (if requesting an audience), and any relevant context..." required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"></textarea>
+              <textarea id="message" name="message" rows="5" maxlength="3000" placeholder="Please provide clear details, preferred dates (if requesting an audience), and any relevant context..." required style="width:100%; padding:0.75rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;"></textarea>
             </div>
 
             <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;">Transmit to Palace Secretariat</button>

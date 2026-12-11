@@ -21,6 +21,9 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: Validate PHP handler
+        run: php -l send-audience.php
+
       - name: Deploy via FTPS to TrueHost cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
