@@ -17,3 +17,9 @@ Official digital portal for **His Royal Majesty, Oba Samuel Adebayo Adegbola (Aj
 - `assets/images/` — Place `oba-samuel-adegbola-portrait.jpg` here
 - `.htaccess` — HTTPS enforcement, caching, GZIP & security headers for TrueHost cPanel
 - `.github/workflows/deploy-truehost.yml` — Automated FTPS deployment to TrueHost `public_html`
+
+## Truehost cPanel Git Deployment
+
+This repository is a plain static HTML site with a PHP form handler; it does not currently contain a Next.js application or require a Node.js build. The `Build static site for cPanel deployment` workflow assembles the deployable files in `out/` on pushes to `main`, validates the required document-root files, and commits the generated output back to `main`. The cPanel Git deployment task in `.cpanel.yml` copies that output to `/home/dsnuegks/public_html/`.
+
+The cPanel task copies `out/.` rather than `out/*` so hidden files such as `.htaccess` are included. Configure the cPanel Git Version Control deployment target to the repository's `main` branch and enable deployment after the workflow has completed. The existing Truehost FTPS workflow remains available as a separate deployment path.
