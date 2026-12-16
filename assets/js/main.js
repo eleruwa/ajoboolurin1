@@ -93,13 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackEl.style.display = 'none';
 
       try {
-        const formData = new FormData(contactForm);
+        const formData = new URLSearchParams(new FormData(contactForm));
         const response = await fetch(contactForm.action, {
           method: 'POST',
           body: formData
         });
 
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
 
         feedbackEl.style.display = 'block';
         if (response.ok && result.status === 'success') {
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         feedbackEl.style.backgroundColor = '#fef2f2';
         feedbackEl.style.color = '#991b1b';
         feedbackEl.style.border = '1px solid #fecaca';
-        feedbackEl.textContent = 'Network error while contacting the Palace server. You may write directly to secretariat@eleruwa.com.ng.';
+        feedbackEl.textContent = 'Unable to contact the Palace registry. Please try again or email secretariat@eleruwa.com.ng directly.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;
