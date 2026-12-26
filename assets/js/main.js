@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Provide a local favicon for browsers that request /favicon.ico automatically.
   if (!document.querySelector('link[rel~="icon"]')) {
     const favicon = document.createElement('link');
     favicon.rel = 'icon';
@@ -8,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(favicon);
   }
 
-  // Keyboard accessibility: expose a skip link and a stable main landmark.
   const main = document.querySelector('main');
   if (main) {
     main.id = main.id || 'main-content';
@@ -19,13 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.prepend(skipLink);
   }
 
-  // 1. Dynamic Footer Year
   const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // 2. Mobile Navigation Toggle
   const navToggle = document.getElementById('navToggle');
   const siteNav = document.getElementById('siteNav');
   if (navToggle && siteNav) {
@@ -65,7 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Sticky Header Shadow on Scroll
   const siteHeader = document.getElementById('siteHeader');
   if (siteHeader) {
     window.addEventListener('scroll', () => {
@@ -73,57 +66,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // 4. Palace Secretariat Audience Form AJAX Handler
   const contactForm = document.getElementById('palaceContactForm');
   const feedbackEl = document.getElementById('formFeedback');
-  const submitBtn = document.getElementById('submitBtn');
 
-  if (contactForm && feedbackEl && submitBtn) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+  if (contactForm && feedbackEl) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
 
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
         return;
       }
 
-      const originalBtnText = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Transmitting to Palace Registry...';
-      feedbackEl.style.display = 'none';
+      const data = new FormData(contactForm);
+      const fullName = String(data.get('fullName') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const inquiryType = String(data.get('inquiryType') || '').trim();
+      const organization = String(data.get('organization') || '').trim() || 'Not specified';
+      const message = String(data.get('message') || '').trim();
+      const subject = `[Palace Inquiry] ${inquiryType} — ${fullName}`;
+      const body = [
+        'PALACE OF THE ELERUWA OF ERUWALAND',
+        '',
+        `Full Name & Title: ${fullName}`,
+        `Email Address: ${email}`,
+        `Telephone/WhatsApp: ${phone}`,
+        `Compound, Quarter, or Organization: ${organization}`,
+        `Subject / Purpose: ${inquiryType}`,
+        '',
+        'Message / Summary of Request:',
+        message
+      ].join('\n');
 
-      try {
-        const formData = new FormData(contactForm);
-        const response = await fetch(contactForm.action, {
-          method: 'POST',
-          body: formData
-        });
-
-        const result = await response.json();
-
-        feedbackEl.style.display = 'block';
-        if (response.ok && result.status === 'success') {
-          feedbackEl.style.backgroundColor = '#ecfdf5';
-          feedbackEl.style.color = '#065f46';
-          feedbackEl.style.border = '1px solid #a7f3d0';
-          feedbackEl.textContent = result.message;
-          contactForm.reset();
-        } else {
-          feedbackEl.style.backgroundColor = '#fef2f2';
-          feedbackEl.style.color = '#991b1b';
-          feedbackEl.style.border = '1px solid #fecaca';
-          feedbackEl.textContent = result.message || 'Unable to submit request. Please try again.';
-        }
-      } catch (err) {
-        feedbackEl.style.display = 'block';
-        feedbackEl.style.backgroundColor = '#fef2f2';
-        feedbackEl.style.color = '#991b1b';
-        feedbackEl.style.border = '1px solid #fecaca';
-        feedbackEl.textContent = 'Network error while contacting the Palace server. You may write directly to secretariat@eleruwa.com.ng.';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
+      window.location.href = `mailto:secretariat@eleruwa.com.ng?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      feedbackEl.style.display = 'block';
+      feedbackEl.style.backgroundColor = '#eff6ff';
+      feedbackEl.style.color = '#1e3a8a';
+      feedbackEl.style.border = '1px solid #bfdbfe';
+      feedbackEl.textContent = 'Your email application should open with this request prepared. Review it and press Send to contact the Palace Secretariat.';
     });
   }
 });
