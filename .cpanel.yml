@@ -1,5 +1,2 @@
----
-deployment:
-  tasks:
-    - export DEPLOYPATH=/home/dsnuegks/public_html/
-    - /bin/cp -R out/. $DEPLOYPATH
+# cPanel deployment is retired.
+# The website is deployed by Vercel; Truehost is used for DNS only.
