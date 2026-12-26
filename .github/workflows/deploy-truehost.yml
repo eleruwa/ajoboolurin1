@@ -1,45 +1,21 @@
-name: Deploy Palace Portal to TrueHost cPanel
+name: Truehost domain is DNS-only
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
-concurrency:
-  group: deploy-eleruwa-production
-  cancel-in-progress: true
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    name: Sync Files to TrueHost public_html
+  verify:
+    name: Confirm this repository uses Vercel hosting
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout eleruwa/ajoboolurin1
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 2
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      - name: Validate PHP handler
-        run: php -l send-audience.php
-
-      - name: Deploy via FTPS to TrueHost cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./
-          server-dir: /public_html/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/node_modules/**
-            .well-known/**
-            cgi-bin/**
-            error_log
-            README.md
+      - name: Confirm static Vercel configuration
+        run: |
+          test -f vercel.json
+          test -f contact.html
+          ! grep -R "send-audience.php" --include='*.html' --include='*.js' .
