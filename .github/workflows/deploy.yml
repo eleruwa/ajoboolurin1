@@ -1,0 +1,60 @@
+name: Build static site for cPanel deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpanel-static-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and publish cPanel files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the latest main branch
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Assemble static site
+        run: |
+          mkdir -p out
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/out/' \
+            --exclude='/.cpanel.yml' \
+            --exclude='/.gitignore' \
+            --exclude='/README.md' \
+            --exclude='/LICENSE' \
+            --exclude='/tests/' \
+            ./ out/
+
+          test -f out/index.html
+          test -f out/.htaccess
+          test -f out/send-audience.php
+          test -f out/sitemap.xml
+          test -f out/robots.txt
+
+      - name: Commit generated site to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f out
+
+          if git diff --cached --quiet -- out; then
+            echo "Generated site is already up to date."
+            exit 0
+          fi
+
+          git commit -m "Build static site for cPanel deployment"
+          git push origin HEAD:main

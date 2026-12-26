@@ -32,3 +32,8 @@ The audience form keeps the `/send-audience.php` URL. On Vercel, `vercel.json` r
 - `PALACE_EMAIL_CC` — Optional copy recipient; defaults to `media@eleruwa.com.ng`.
 
 Add the required values to the Vercel **Production**, **Preview**, and **Development** environments as appropriate. Verify the sender domain with Resend and attach the production domain to the Vercel project in its dashboard; repository changes alone cannot change DNS or provision Vercel credentials.
+## Truehost cPanel Git Deployment
+
+This repository is a plain static HTML site with a PHP form handler; it does not currently contain a Next.js application or require a Node.js build. The `Build static site for cPanel deployment` workflow assembles the deployable files in `out/` on pushes to `main`, validates the required document-root files, and commits the generated output back to `main`. The cPanel Git deployment task in `.cpanel.yml` copies that output to `/home/dsnuegks/public_html/`.
+
+The cPanel task copies `out/.` rather than `out/*` so hidden files such as `.htaccess` are included. Configure the cPanel Git Version Control deployment target to the repository's `main` branch and enable deployment after the workflow has completed. The existing Truehost FTPS workflow remains available as a separate deployment path.
