@@ -2,8 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!document.querySelector('link[rel~="icon"]')) {
     const favicon = document.createElement('link');
     favicon.rel = 'icon';
-    favicon.type = 'image/svg+xml';
-    favicon.href = 'assets/svg/eleruwa-crest.svg';
+    favicon.type = 'image/jpeg';
+    favicon.href = 'eleruwapalaceemblem.jpg';
     document.head.appendChild(favicon);
   }
 

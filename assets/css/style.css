@@ -188,6 +188,17 @@ p:last-child {
   width: 44px;
   height: 44px;
   flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--gold-500);
+  border-radius: 50%;
+}
+
+.footer-crest {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: 1px solid var(--gold-500);
+  border-radius: 50%;
 }
 
 .brand-text {
@@ -387,7 +398,12 @@ p:last-child {
   box-shadow: var(--shadow-lg);
 }
 
-.hero-crest-svg {
+.hero-crest-image {
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+  border: 2px solid var(--gold-500);
+  border-radius: 50%;
   margin: 0 auto 1.25rem;
   display: block;
 }
@@ -517,24 +533,13 @@ p:last-child {
   box-shadow: var(--shadow-md);
 }
 
-.portrait-placeholder {
-  min-height: 380px;
-  background: linear-gradient(160deg, var(--navy-900), var(--navy-800));
+.royal-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1350 / 1165;
+  object-fit: cover;
   border-radius: var(--radius-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #FFFFFF;
-  padding: 2rem;
-  gap: 1rem;
-}
-
-.watermark-crest {
-  width: 96px;
-  height: 96px;
-  opacity: 0.9;
 }
 
 .portrait-caption {
