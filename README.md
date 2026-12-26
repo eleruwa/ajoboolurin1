@@ -2,24 +2,21 @@
 
 Official digital portal for **His Royal Majesty, Oba Samuel Adebayo Adegbola (Ajobo Olurin I)**, the Eleruwa of Eruwaland, and the Eleruwa-in-Council, Ibarapa East Local Government Area, Oyo State, Nigeria.
 
-## Repository Structure
-- `index.html` — Official Royal Home Portal
-- `about-the-oba.html` — Royal Biography & Stewardship Pillars of HRM Oba Samuel Adebayo Adegbola
-- `eruwa-history.html` — Origins, Hill Fortresses & Cultural Heritage of Eruwa
-- `palace-council.html` — Eleruwa-in-Council, Kingmakers (Afobaje), Baales & Protocol
-- `community.html` — Quarters, Education, Agro-Economy & Global Diaspora Network
-- `news-events.html` — Royal Proclamations, Dispatches & Annual Festival Calendar
-- `contact.html` — Palace Secretariat Directory & Royal Audience Request Form
-- `send-audience.php` — Server-side PHP handler with `AFIN-YYYY-XXXXX` registry tracking
-- `assets/css/style.css` — Royal Imperial Navy (`#0B1B3D`) & Burnished Gold (`#C5A059`) stylesheet
-- `assets/js/main.js` — Navigation toggle, sticky header, and AJAX form submission handler
-- `assets/svg/eleruwa-crest.svg` — Official vector crest of Afin Eleruwa
-- `assets/images/` — Place `oba-samuel-adegbola-portrait.jpg` here
-- `.htaccess` — HTTPS enforcement, caching, GZIP & security headers for TrueHost cPanel
-- `.github/workflows/deploy-truehost.yml` — Automated FTPS deployment to TrueHost `public_html`
+## Hosting
 
-## Truehost cPanel Git Deployment
+- **GitHub** stores the source and runs the static-site validation workflow.
+- **Vercel** builds and hosts the repository from the `main` branch.
+- **Truehost** provides DNS for `eleruwa.com.ng` and `www.eleruwa.com.ng` only.
 
-This repository is a plain static HTML site with a PHP form handler; it does not currently contain a Next.js application or require a Node.js build. The `Build static site for cPanel deployment` workflow assembles the deployable files in `out/` on pushes to `main`, validates the required document-root files, and commits the generated output back to `main`. The cPanel Git deployment task in `.cpanel.yml` copies that output to `/home/dsnuegks/public_html/`.
+Import this repository into Vercel, connect `eleruwa.com.ng` and `www.eleruwa.com.ng`, and set `www.eleruwa.com.ng` as the preferred domain. In Truehost DNS, use the exact A/CNAME records displayed by Vercel and remove conflicting old hosting records.
 
-The cPanel task copies `out/.` rather than `out/*` so hidden files such as `.htaccess` are included. Configure the cPanel Git Version Control deployment target to the repository's `main` branch and enable deployment after the workflow has completed. The existing Truehost FTPS workflow remains available as a separate deployment path.
+## Contact form
+
+The audience form prepares an email for `secretariat@eleruwa.com.ng` in the visitor's email application. It does not depend on PHP, cPanel, FTP, or a server-side mail service.
+
+## Repository structure
+
+- Static HTML pages are at the repository root.
+- Styles and scripts are in `assets/`.
+- `vercel.json` configures Vercel static hosting.
+- `.github/workflows/deploy.yml` validates required pages and assets.
