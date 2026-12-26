@@ -1,60 +1,37 @@
-name: Build static site for cPanel deployment
+name: Validate static site
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: cpanel-static-build
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  build:
-    name: Build and publish cPanel files
+  validate:
+    name: Check static site files
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out the latest main branch
-        uses: actions/checkout@v6
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      - name: Assemble static site
+      - name: Validate required pages and assets
         run: |
-          mkdir -p out
-          rsync -a --delete \
-            --exclude='/.git/' \
-            --exclude='/.github/' \
-            --exclude='/out/' \
-            --exclude='/.cpanel.yml' \
-            --exclude='/.gitignore' \
-            --exclude='/README.md' \
-            --exclude='/LICENSE' \
-            --exclude='/tests/' \
-            ./ out/
-
-          test -f out/index.html
-          test -f out/.htaccess
-          test -f out/send-audience.php
-          test -f out/sitemap.xml
-          test -f out/robots.txt
-
-      - name: Commit generated site to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f out
-
-          if git diff --cached --quiet -- out; then
-            echo "Generated site is already up to date."
-            exit 0
-          fi
-
-          git commit -m "Build static site for cPanel deployment"
-          git push origin HEAD:main
+          test -f index.html
+          test -f about-the-oba.html
+          test -f eruwa-history.html
+          test -f palace-council.html
+          test -f community.html
+          test -f news-events.html
+          test -f contact.html
+          test -f assets/css/style.css
+          test -f assets/js/main.js
+          test -f assets/svg/eleruwa-crest.svg
+          test -f vercel.json
+          ! grep -R "send-audience.php" --include='*.html' --include='*.js' --include='*.md' .
