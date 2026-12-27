@@ -501,6 +501,14 @@ p:last-child {
   border-color: var(--gold-500);
 }
 
+.publication-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+}
+
 .card-number {
   display: inline-block;
   font-family: var(--font-display);

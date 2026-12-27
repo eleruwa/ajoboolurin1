@@ -1,0 +1,65 @@
+backend:
+  name: github
+  repo: eleruwa/ajoboolurin1
+  branch: main
+
+publish_mode: editorial_workflow
+media_folder: assets/images/uploads
+public_folder: /assets/images/uploads
+
+collections:
+  - name: publications
+    label: News, Press Releases & Announcements
+    files:
+      - name: publications
+        label: Publications
+        file: content/publications.json
+        fields:
+          - name: items
+            label: Publications
+            widget: list
+            summary: "{{fields.title}} — {{fields.type}}"
+            fields:
+              - name: title
+                label: Headline
+                widget: string
+              - name: type
+                label: Publication type
+                widget: select
+                options:
+                  - News
+                  - Press Release
+                  - Announcement
+              - name: category
+                label: Category
+                widget: string
+                required: false
+              - name: publishedAt
+                label: Publication date
+                widget: datetime
+                date_format: "YYYY-MM-DD"
+                time_format: false
+                required: false
+              - name: summary
+                label: Summary
+                widget: text
+              - name: body
+                label: Full text
+                widget: text
+                required: false
+              - name: image
+                label: Image
+                widget: image
+                required: false
+              - name: attachment
+                label: Downloadable attachment
+                widget: file
+                required: false
+              - name: link
+                label: Related page or external link
+                widget: string
+                required: false
+              - name: linkLabel
+                label: Link text
+                widget: string
+                required: false

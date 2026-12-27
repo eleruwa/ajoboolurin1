@@ -20,6 +20,112 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  const publicationList = document.getElementById('publicationList');
+  const publicationError = document.getElementById('publicationError');
+  if (publicationList && publicationError) {
+    const safeHttpUrl = (value) => {
+      if (typeof value !== 'string' || value.startsWith('//')) return '';
+      try {
+        const url = new URL(value, window.location.origin);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    };
+
+    fetch('content/publications.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        if (!data || !Array.isArray(data.items)) {
+          throw new Error('Publication data has an invalid format.');
+        }
+
+        publicationList.replaceChildren();
+        data.items.forEach((item) => {
+          if (!item || typeof item.title !== 'string' || typeof item.summary !== 'string') return;
+
+          const article = document.createElement('article');
+          article.className = 'card';
+
+          const type = document.createElement('span');
+          type.className = 'badge';
+          type.textContent = [item.type, item.category].filter(Boolean).join(' · ');
+          article.append(type);
+
+          const title = document.createElement('h3');
+          title.textContent = item.title;
+          article.append(title);
+
+          if (item.publishedAt) {
+            const date = document.createElement('p');
+            date.className = 'meta-text';
+            date.textContent = item.publishedAt;
+            article.append(date);
+          }
+
+          const summary = document.createElement('p');
+          summary.textContent = item.summary;
+          article.append(summary);
+
+          const imageUrl = safeHttpUrl(item.image);
+          if (imageUrl && new URL(imageUrl).origin === window.location.origin) {
+            const image = document.createElement('img');
+            image.className = 'publication-image';
+            image.src = imageUrl;
+            image.alt = item.title;
+            image.loading = 'lazy';
+            article.prepend(image);
+          }
+
+          if (typeof item.body === 'string' && item.body.trim()) {
+            const details = document.createElement('details');
+            const summaryLabel = document.createElement('summary');
+            summaryLabel.textContent = 'Read full publication';
+            details.append(summaryLabel);
+            item.body.split(/\n\s*\n/).forEach((paragraph) => {
+              if (!paragraph.trim()) return;
+              const bodyParagraph = document.createElement('p');
+              bodyParagraph.textContent = paragraph.trim();
+              details.append(bodyParagraph);
+            });
+            article.append(details);
+          }
+
+          const link = safeHttpUrl(item.link);
+          const attachment = safeHttpUrl(item.attachment);
+          [
+            link && { href: link, label: item.linkLabel || 'Read more →' },
+            attachment && { href: attachment, label: 'Download attachment →' }
+          ].filter(Boolean).forEach((publicationLink) => {
+            const anchor = document.createElement('a');
+            anchor.className = 'text-link';
+            anchor.href = publicationLink.href;
+            anchor.textContent = publicationLink.label;
+            if (new URL(publicationLink.href).origin !== window.location.origin) {
+              anchor.target = '_blank';
+              anchor.rel = 'noopener noreferrer';
+            }
+            article.append(anchor);
+          });
+
+          publicationList.append(article);
+        });
+
+        if (!publicationList.children.length) {
+          publicationList.textContent = 'There are no publications to display yet.';
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load palace publications:', error);
+        publicationList.replaceChildren();
+        publicationError.hidden = false;
+        publicationError.textContent = 'Palace publications could not be loaded. Please try again later.';
+      });
+  }
+
   const navToggle = document.getElementById('navToggle');
   const siteNav = document.getElementById('siteNav');
   if (navToggle && siteNav) {

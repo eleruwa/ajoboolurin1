@@ -20,3 +20,9 @@ The audience form prepares an email for `secretariat@eleruwa.com.ng` in the visi
 - Styles and scripts are in `assets/`.
 - `vercel.json` configures Vercel static hosting.
 - `.github/workflows/deploy.yml` validates required pages and assets.
+
+## News and publications CMS
+
+The Decap CMS editor is available at `/admin/`. It manages news, press releases, and announcements in `content/publications.json`; uploaded images and attachments are stored in `assets/images/uploads/` and appear on the News & Events page. CMS changes use the editorial workflow and require review before publication.
+
+The CMS uses GitHub authentication. Before editors can sign in, deploy a Decap-compatible OAuth provider and set its `base_url` and `auth_endpoint` in `admin/config.yml`, then configure the GitHub OAuth app's callback URL and repository permissions for this site. Do not commit OAuth secrets to the repository. New CMS edits are saved through GitHub and then deployed by Vercel.
