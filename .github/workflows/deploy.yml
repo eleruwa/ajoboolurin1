@@ -24,6 +24,7 @@ jobs:
       - name: Validate required pages and assets
         run: |
           test -f index.html
+          test -f 404.html
           test -f about-the-oba.html
           test -f eruwa-history.html
           test -f palace-council.html

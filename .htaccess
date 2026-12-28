@@ -6,7 +6,7 @@ RewriteCond %{HTTP_HOST} !^www\.eleruwa\.com\.ng$ [NC]
 RewriteRule ^(.*)$ https://www.eleruwa.com.ng/$1 [L,R=301]
 
 # Custom Error Fallback
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 # Security Headers
 <IfModule mod_headers.c>
@@ -16,7 +16,7 @@ ErrorDocument 404 /index.html
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header set X-XSS-Protection "0"
-  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'"
 </IfModule>
 
 # Browser Caching for Static Assets
