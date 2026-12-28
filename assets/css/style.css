@@ -10,7 +10,7 @@
   --navy-700: #243B67;
   --gold-500: #C5A059;
   --gold-400: #D8B772;
-  --gold-600: #A4813E;
+  --gold-600: #806327;
   --gold-100: #F8F2E4;
   --ivory: #FAF9F6;
   --surface: #FFFFFF;
@@ -766,5 +766,16 @@ p:last-child {
 
   .section {
     padding: 3.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

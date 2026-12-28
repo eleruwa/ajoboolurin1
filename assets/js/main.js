@@ -7,16 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(favicon);
   }
 
-  const main = document.querySelector('main');
-  if (main) {
-    main.id = main.id || 'main-content';
-    const skipLink = document.createElement('a');
-    skipLink.className = 'skip-link';
-    skipLink.href = '#main-content';
-    skipLink.textContent = 'Skip to main content';
-    document.body.prepend(skipLink);
-  }
-
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -133,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = siteNav.classList.toggle('open');
       navToggle.classList.toggle('active', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       document.body.classList.toggle('nav-open', isOpen);
     });
 
@@ -140,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.target.closest('a') && siteNav.classList.contains('open')) {
         siteNav.classList.remove('open');
         navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-label', 'Open navigation menu');
         navToggle.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('nav-open');
       }
@@ -149,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.key === 'Escape' && siteNav.classList.contains('open')) {
         siteNav.classList.remove('open');
         navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-label', 'Open navigation menu');
         navToggle.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('nav-open');
         navToggle.focus();
@@ -159,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.innerWidth > 960 && siteNav.classList.contains('open')) {
         siteNav.classList.remove('open');
         navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-label', 'Open navigation menu');
         navToggle.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('nav-open');
       }
