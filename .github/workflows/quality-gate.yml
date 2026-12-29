@@ -1,0 +1,46 @@
+name: Quality gate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: HTML, assets, configuration, and accessibility
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate HTML, links/assets, and Vercel JSON schema
+        run: python3 scripts/quality_gate.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned accessibility test tools
+        run: npm install --prefix "$RUNNER_TEMP/a11y" --no-save --package-lock=false playwright@1.66.1 axe-core@4.14.1
+
+      - name: Install Chromium
+        run: $RUNNER_TEMP/a11y/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Run WCAG 2.1 AA and keyboard interaction checks
+        env:
+          A11Y_NODE_MODULES: '${{ runner.temp }}/a11y/node_modules'
+        run: node scripts/accessibility-audit.cjs
