@@ -1,28 +1,41 @@
-# Palace of the Eleruwa of Eruwaland (`www.eleruwa.com.ng`)
+# Royal Palace of Eruwaland — Official Website
 
-Official digital portal for **His Royal Majesty, Oba Samuel Adebayo Adegbola (Ajobo Olurin I)**, the Eleruwa of Eruwaland, and the Eleruwa-in-Council, Ibarapa East Local Government Area, Oyo State, Nigeria.
+Official digital portal of **His Royal Majesty, Oba Samuel Adebayo Adegbola Ajobo Olurin I**, the Eleruwa of Eruwaland, and the Royal Palace at Afin Eleruwa, Eruwa, Ibarapa East LGA, Oyo State, Nigeria.
 
-## Hosting
+## Production and review workflow
 
-- **GitHub** stores the source and runs the static-site validation workflow.
-- **Vercel** builds and hosts the repository from the `main` branch.
-- **Truehost** provides DNS for `eleruwa.com.ng` and `www.eleruwa.com.ng` only.
+- **Repository:** `eleruwa/ajoboolurin1`
+- **Production branch:** `main`
+- **Hosting:** Vercel, connected to the GitHub repository.
+- **Review work:** use a separate branch and pull request; do not make unreviewed changes directly to `main`.
+- **Preferred domain:** `https://www.eleruwa.com.ng/`
 
-Import this repository into Vercel, connect `eleruwa.com.ng` and `www.eleruwa.com.ng`, and set `www.eleruwa.com.ng` as the preferred domain. In Truehost DNS, use the exact A/CNAME records displayed by Vercel and remove conflicting old hosting records.
+The redesign branch is for review only. Production remains unchanged until the Palace has reviewed and approved the pull request.
+
+## Project structure
+
+- Root-level HTML files are the published website pages.
+- `assets/css/style.css` contains the shared design system and responsive styles.
+- `assets/js/main.js` contains navigation, publication rendering and contact-form preparation.
+- `assets/svg/eleruwa-crest.svg` is the scalable Palace crest.
+- `content/publications.json` stores approved news, statements and announcements.
+- `admin/` contains the Decap CMS editor configuration.
+- `vercel.json` configures static hosting and security headers.
+
+The `out/` directory is a legacy/export copy and is not the Vercel output directory. Edit the root-level source files and keep the published paths consistent.
+
+## Newsroom and CMS
+
+The newsroom reads the `items` array in `content/publications.json`. Unverified sample entries have been removed so that illustrative stories cannot be mistaken for actual Palace activities.
+
+The Decap CMS is configured for an editorial workflow. Its GitHub OAuth provider must be configured separately before editors can sign in. Do not commit OAuth client secrets, access tokens or other credentials. CMS authentication and editor permissions must be tested before the editor is opened to Palace staff.
+
+Only authorised Palace editors should publish material. Confirm names, dates, titles, quotations, historical claims, event programmes and photographs with the Palace before publication.
 
 ## Contact form
 
-The audience form prepares an email for `secretariat@eleruwa.com.ng` in the visitor's email application. It does not depend on PHP, cPanel, FTP, or a server-side mail service.
+The current audience and correspondence form prepares a message in the visitor's email application addressed to `secretariat@eleruwa.com.ng`. It does not transmit the message automatically. A server-side form delivery service can be added after the Palace selects and configures an approved provider and credentials.
 
-## Repository structure
+## Deployment
 
-- Static HTML pages are at the repository root.
-- Styles and scripts are in `assets/`.
-- `vercel.json` configures Vercel static hosting.
-- `.github/workflows/deploy.yml` validates required pages and assets.
-
-## News and publications CMS
-
-The Decap CMS editor is available at `/admin/`. It manages news, press releases, and announcements in `content/publications.json`; uploaded images and attachments are stored in `assets/images/uploads/` and appear on the News & Events page. CMS changes use the editorial workflow and require review before publication.
-
-The CMS uses GitHub authentication. Before editors can sign in, deploy a Decap-compatible OAuth provider and set its `base_url` and `auth_endpoint` in `admin/config.yml`, then configure the GitHub OAuth app's callback URL and repository permissions for this site. Do not commit OAuth secrets to the repository. New CMS edits are saved through GitHub and then deployed by Vercel.
+Vercel builds the static site from the connected GitHub repository. Review and test changes on a preview deployment first. Merge to `main` only after Palace approval and successful quality checks.
