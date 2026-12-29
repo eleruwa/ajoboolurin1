@@ -39,17 +39,24 @@ collections:
                 widget: datetime
                 date_format: "YYYY-MM-DD"
                 time_format: false
+              - name: author
+                label: Issuing office / approved author
+                widget: string
                 required: false
               - name: summary
                 label: Summary
                 widget: text
               - name: body
                 label: Full text
-                widget: text
+                widget: markdown
                 required: false
               - name: image
-                label: Image
+                label: Approved image
                 widget: image
+                required: false
+              - name: imageAlt
+                label: Image description
+                widget: string
                 required: false
               - name: attachment
                 label: Downloadable attachment
