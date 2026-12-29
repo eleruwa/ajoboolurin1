@@ -2,6 +2,11 @@
 
 Official digital portal for **His Royal Majesty, Oba Samuel Adebayo Adegbola (Ajobo Olurin I)**, the Eleruwa of Eruwaland, and the Eleruwa-in-Council, Ibarapa East Local Government Area, Oyo State, Nigeria.
 
+## Repository of record
+
+`eleruwa/ajoboolurin1` is the canonical, actively maintained source for the official website, its editorial content, and its deployment configuration.
+[`eleruwa/ajoboolurin_1`](https://github.com/eleruwa/ajoboolurin_1) is retained as an unmaintained historical snapshot and deployment experiment. It is not synchronized with this repository, is not a source for current website content, and should not receive routine site changes. Make and review future site changes here.
+
 ## Hosting
 
 - **GitHub** stores the source and runs the static-site validation workflow.
@@ -19,7 +24,8 @@ The audience form prepares an email for `secretariat@eleruwa.com.ng` in the visi
 - Static HTML pages are at the repository root.
 - Styles and scripts are in `assets/`.
 - `vercel.json` configures Vercel static hosting.
-- `.github/workflows/deploy.yml` validates required pages and assets.
+- `.github/workflows/quality-gate.yml` validates HTML, local links/assets, Vercel configuration, and WCAG 2.1 AA accessibility in Chromium on pull requests and pushes to `main`.
+- `.github/workflows/deploy.yml` retains the lightweight required-file checks.
 
 ## News and publications CMS
 

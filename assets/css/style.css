@@ -67,8 +67,15 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-400);
+  outline: 3px solid var(--navy-700);
   outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible,
+.page-hero :focus-visible {
+  outline-color: var(--gold-400);
 }
 
 img,
@@ -663,6 +670,14 @@ p:last-child {
   color: rgba(255, 255, 255, 0.82);
   padding-top: 4rem;
   border-top: 3px solid var(--gold-500);
+}
+
+.site-footer p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-bottom p {
+  color: inherit;
 }
 
 .footer-grid {
