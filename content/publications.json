@@ -1,28 +1,3 @@
 {
-  "items": [
-    {
-      "title": "Royal Bursary & Academic Excellence Awards",
-      "type": "News",
-      "category": "Education & Youth",
-      "summary": "The Palace Education Committee hosts the annual recognition of outstanding secondary and tertiary students across Eruwaland, reinforcing Kabiyesi’s commitment to human capital development.",
-      "link": "contact.html",
-      "linkLabel": "Inquire via Secretariat →"
-    },
-    {
-      "title": "Quarterly Assembly of Baales & Mogajis",
-      "type": "News",
-      "category": "Traditional Council",
-      "summary": "Heads of outlying farmsteads and family compounds convene at the Afin Eleruwa to review rural road grading, agricultural extension support, and community mediation reports.",
-      "link": "palace-council.html",
-      "linkLabel": "About the Council →"
-    },
-    {
-      "title": "Diaspora & Homefront Infrastructure Summit",
-      "type": "News",
-      "category": "Civic Development",
-      "summary": "Representatives of Eruwa Progressive Unions at home and abroad outline joint healthcare and solar borehole projects in partnership with the Palace Development Desk.",
-      "link": "community.html",
-      "linkLabel": "Diaspora Engagement →"
-    }
-  ]
+  "items": []
 }
