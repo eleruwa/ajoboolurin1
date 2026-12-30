@@ -1,0 +1,27 @@
+/* Styles scoped to the History of Eruwa page only. */
+.history-page{--history-bg:#fff;--history-alt:#eef0f6;--history-ink:#1d2033;--history-blue:#1f2a5c;--history-red:#a3261f;--history-brass:#b8862b;background:var(--history-bg);color:var(--history-ink);font:1.08rem/1.7 Georgia,"Times New Roman",serif}
+.history-page *{box-sizing:border-box}.history-page h1,.history-page h2,.history-page h3,.history-page h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2;color:var(--history-blue)}
+.history-page h2{font-size:clamp(1.65rem,4vw,2rem);margin:0 0 1rem}.history-page h3{font-size:1.35rem;margin:1.6rem 0 .6rem}
+.history-page p,.history-page ul,.history-page ol{max-width:48rem}.history-page li{margin:.35rem 0}
+.history-hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:var(--history-blue);color:#fff;padding:clamp(2rem,7vw,5rem)}
+.history-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,24,58,.88),rgba(17,24,58,.2)),linear-gradient(0deg,rgba(17,24,58,.75),transparent 65%)}
+.history-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.history-hero-copy{max-width:60rem}
+.history-hero h1{color:#fff;font-size:clamp(2.5rem,7vw,4.4rem);margin:.2em 0}.history-hero p{max-width:42rem;margin:.5rem 0;color:#fff;font-size:1.12rem}
+.history-eyebrow{font:600 .78rem/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.history-toc{position:sticky;top:0;z-index:5;display:flex;gap:.65rem 1.25rem;overflow-x:auto;white-space:nowrap;padding:.85rem max(5vw,calc((100vw - 1100px)/2));background:var(--history-blue);border-bottom:4px solid var(--history-brass)}
+.history-toc a{color:#fff;text-decoration:none;font:600 .9rem/1.4 Arial,sans-serif}.history-toc a:hover,.history-toc a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.history-section{padding:clamp(2.5rem,6vw,4rem) max(5vw,calc((100vw - 1100px)/2));scroll-margin-top:4rem}.history-section:nth-of-type(even){background:var(--history-alt)}
+.history-wrap{max-width:1100px;margin:0 auto}.history-wrap>p,.history-wrap>ul,.history-wrap>ol{max-width:48rem}
+.history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.5rem;margin-top:2rem}
+.history-grid figure{margin:0;border-bottom:4px solid var(--history-red);min-width:0}.history-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e4e6ec}
+.history-grid figcaption{padding:.55rem 0 .8rem}.history-grid figcaption b,.history-grid figcaption span{display:block}.history-grid figcaption span{font-size:.95rem}
+.history-timeline{list-style:none;padding:0 0 0 1.25rem;border-left:3px solid var(--history-brass);margin:1.5rem 0}.history-timeline time{display:block;font:1.35rem Georgia,serif;color:var(--history-red);margin-bottom:.2rem}.history-timeline p{margin:0 0 1.2rem}
+.history-reigns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem;margin:1.5rem 0}.history-reigns article{border:2px solid var(--history-brass);padding:1rem 1.2rem}.history-reigns .history-current{border:5px double var(--history-red)}
+.history-name{text-align:center}.history-name b{font:2rem Georgia,serif;color:var(--history-red)}
+.history-table-scroll{overflow-x:auto;max-width:100%;margin-top:1rem}.history-table-scroll table{width:100%;border-collapse:collapse;min-width:420px}.history-table-scroll th,.history-table-scroll td{text-align:left;padding:.65rem .7rem;border-bottom:1px solid var(--history-brass);vertical-align:top}.history-table-scroll th{background:rgba(184,134,43,.12)}
+.history-song{padding:3.5rem max(5vw,calc((100vw - 1100px)/2));background:var(--history-blue);color:#fff;text-align:center}.history-song .history-wrap{max-width:1100px}.history-song h2{color:#f0d391}
+.history-song p[lang="en"]{margin:.3rem auto 1.2rem}.history-song-columns{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 4rem}
+.history-song .history-lyrics,.history-song .history-or{white-space:pre-line;margin:0 auto 1.5rem;max-width:34rem;text-align:left}.history-song .history-or{text-align:center;max-width:48rem}
+.history-page a:focus-visible,.history-page [tabindex="0"]:focus-visible{outline:3px solid #e4b84f;outline-offset:3px}
+@media(max-width:640px){.history-hero{min-height:64vh;padding:2rem 1.25rem}.history-toc{padding:.75rem 1rem}.history-section,.history-song{padding:2.5rem 1.25rem}.history-song-columns{display:block}.history-song .history-lyrics{text-align:left}.history-table-scroll{margin-inline:-.25rem}}
+@media(prefers-reduced-motion:reduce){.history-page{scroll-behavior:auto}}

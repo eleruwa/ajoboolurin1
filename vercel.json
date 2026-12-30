@@ -35,5 +35,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/eruwa-history.html",
+      "destination": "/history-of-eruwa",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/history-of-eruwa",
+      "destination": "/history-of-eruwa.html"
+    }
   ]
-}
+}\n
