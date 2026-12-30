@@ -9,10 +9,12 @@ public_folder: /assets/images/uploads
 
 collections:
   - name: publications
-    label: News, Press Releases & Announcements
+    label: Publications & Palace Communications
+    label_singular: Publication
+    description: Create and manage Palace news, official press releases, announcements and public notices. All changes enter the editorial approval workflow.
     files:
       - name: publications
-        label: Publications
+        label: Live Publications
         file: content/publications.json
         fields:
           - name: items
@@ -26,6 +28,7 @@ collections:
               - name: slug
                 label: URL slug
                 widget: string
+                hint: Lowercase words separated by hyphens. Keep this unique.
               - name: meta
                 label: SEO meta description
                 widget: text
@@ -42,7 +45,7 @@ collections:
                 widget: string
                 required: false
               - name: tags
-                label: Tags
+                label: Search and topic tags
                 widget: list
                 field:
                   name: tag
@@ -56,15 +59,27 @@ collections:
                 time_format: false
                 required: false
               - name: summary
-                label: Summary
+                label: Short summary / excerpt
                 widget: text
               - name: body
-                label: Full text
-                widget: text
+                label: Full publication text
+                widget: markdown
                 required: false
               - name: image
-                label: Image
+                label: Featured image
                 widget: image
+                required: false
+              - name: imageAlt
+                label: Featured image alternative text
+                widget: string
+                required: false
+              - name: imageCaption
+                label: Image caption
+                widget: string
+                required: false
+              - name: imageCredit
+                label: Image credit
+                widget: string
                 required: false
               - name: attachment
                 label: Downloadable attachment
@@ -78,3 +93,64 @@ collections:
                 label: Link text
                 widget: string
                 required: false
+
+  - name: media_library
+    label: Palace Media Library
+    label_singular: Media Asset
+    description: Upload and catalogue approved Palace photographs, video, audio and documents. Uploaded files are stored in the website media folder.
+    folder: content/media
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    media_folder: /assets/images/uploads
+    public_folder: /assets/images/uploads
+    fields:
+      - name: title
+        label: Media title
+        widget: string
+      - name: assetType
+        label: Asset type
+        widget: select
+        options:
+          - Image
+          - Video
+          - Audio
+          - Document
+      - name: asset
+        label: Upload media file
+        widget: file
+      - name: altText
+        label: Alternative text (for images)
+        widget: string
+        required: false
+      - name: caption
+        label: Caption / description
+        widget: text
+        required: false
+      - name: credit
+        label: Photographer / source credit
+        widget: string
+        required: false
+      - name: capturedAt
+        label: Capture or document date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - name: category
+        label: Collection / event
+        widget: string
+        required: false
+      - name: tags
+        label: Tags
+        widget: list
+        field:
+          name: tag
+          label: Tag
+          widget: string
+        required: false
+      - name: usageNote
+        label: Usage rights / internal note
+        widget: text
+        required: false
