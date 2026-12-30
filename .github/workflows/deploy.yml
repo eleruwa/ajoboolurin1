@@ -27,6 +27,8 @@ jobs:
           test -f 404.html
           test -f about-the-oba.html
           test -f eruwa-history.html
+          test -f history-of-eruwa.html
+          test -f assets/css/history-of-eruwa.css
           test -f palace-council.html
           test -f community.html
           test -f news-events.html
