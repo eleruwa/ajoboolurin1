@@ -5,7 +5,7 @@
 
   var payload;
   try {
-    payload = JSON.parse(node.textContent || "{}");
+    payload = JSON.parse(node.getAttribute("data-payload") || "{}");
   } catch (_) {
     return;
   }
