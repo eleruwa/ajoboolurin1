@@ -25,29 +25,10 @@ function safeEqual(a, b) {
 
 function popupPage(message, isError = false) {
   const serialized = JSON.stringify(message).replace(/</g, "\\u003c");
-  const errorText = isError ? "Authentication could not be completed. Close this window and contact the Palace website administrator." : "Authentication complete. This window will close automatically.";
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palace Editorial Desk</title><body style="font:16px system-ui,sans-serif;padding:2rem;color:#172235"><h1>Palace Editorial Desk</h1><p>${errorText}</p><script>
-  (function () {
-    var payload = ${serialized};
-    var target = ${JSON.stringify(ALLOWED_ORIGIN)};
-    function receive(event) {
-      if (event.origin !== target || !window.opener) return;
-      window.opener.postMessage("authorization:github:success:" + JSON.stringify(payload), target);
-      window.removeEventListener("message", receive, false);
-      window.close();
-    }
-    if (window.opener) {
-      window.addEventListener("message", receive, false);
-      window.opener.postMessage("authorizing:github", target);
-      setTimeout(function () {
-        if (window.opener) {
-          window.opener.postMessage("authorization:github:success:" + JSON.stringify(payload), target);
-          window.close();
-        }
-      }, 1200);
-    }
-  })();
-  </script></body></html>`;
+  const statusText = isError
+    ? "Authentication could not be completed. Close this window and contact the Palace website administrator."
+    : "Authentication complete. This window will close automatically.";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palace Editorial Desk</title><script id="oauth-result" type="application/json">${serialized}</script><script src="/admin/oauth-popup.js" defer></script></head><body style="font:16px system-ui,sans-serif;padding:2rem;color:#172235"><h1>Palace Editorial Desk</h1><p>${statusText}</p></body></html>`;
 }
 
 module.exports = async function handler(req, res) {
