@@ -24,7 +24,6 @@ module.exports = async function handler(req, res) {
   const authorize = new URL("https://github.com/login/oauth/authorize");
   authorize.searchParams.set("client_id", clientId);
   authorize.searchParams.set("redirect_uri", CALLBACK_URL);
-  authorize.searchParams.set("scope", "public_repo");
   authorize.searchParams.set("state", state);
 
   res.setHeader("Cache-Control", "no-store");
