@@ -24,7 +24,7 @@ function safeEqual(a, b) {
 }
 
 function popupPage(message, isError = false) {
-  const serialized = JSON.stringify(message).replace(/</g, "\\u003c");
+  const serialized = JSON.stringify(message).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const statusText = isError
     ? "Authentication could not be completed. Close this window and contact the Palace website administrator."
     : "Authentication complete. This window will close automatically.";
