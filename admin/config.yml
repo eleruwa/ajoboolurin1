@@ -2,6 +2,8 @@ backend:
   name: github
   repo: eleruwa/ajoboolurin1
   branch: main
+  base_url: https://www.eleruwa.com.ng
+  auth_endpoint: api/auth
 
 publish_mode: editorial_workflow
 media_folder: assets/images/uploads
