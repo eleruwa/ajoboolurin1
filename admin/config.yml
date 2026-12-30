@@ -23,6 +23,13 @@ collections:
               - name: title
                 label: Headline
                 widget: string
+              - name: slug
+                label: URL slug
+                widget: string
+              - name: meta
+                label: SEO meta description
+                widget: text
+                required: false
               - name: type
                 label: Publication type
                 widget: select
@@ -33,6 +40,14 @@ collections:
               - name: category
                 label: Category
                 widget: string
+                required: false
+              - name: tags
+                label: Tags
+                widget: list
+                field:
+                  name: tag
+                  label: Tag
+                  widget: string
                 required: false
               - name: publishedAt
                 label: Publication date
